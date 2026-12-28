@@ -1,1 +1,61 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111522;
+  --color-panel: #1e263b;
+  --color-line: #303d59;
+  --color-steel: #536684;
+  --color-muted: #98a9c4;
+  --color-accent: #98a9c4;
+  --color-warn: #dce3ef;
+  --color-text: #dce3ef;
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+body {
+  @apply text-text font-sans antialiased;
+  background: radial-gradient(circle at 30% 0%, var(--color-panel), var(--color-ink) 65%) fixed;
+}
+
+.card-3d {
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--color-line), var(--color-panel) 55%);
+  border-top: 1px solid var(--color-steel);
+  box-shadow: 0 6px 0 var(--color-ink), 0 18px 30px -8px #111522;
+  transition: transform .25s, box-shadow .25s;
+}
+.card-3d:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 var(--color-ink), 0 26px 36px -10px #111522;
+}
+
+.button-3d {
+  border-radius: 8px;
+  background: var(--color-line);
+  box-shadow: 0 4px 0 var(--color-ink);
+  cursor: pointer;
+}
+.button-3d:active { transform: translateY(4px); box-shadow: none; }
+
+.bar-3d {
+  --face: var(--color-steel);
+  position: absolute; bottom: 0; left: 0; right: 7px;
+  background: linear-gradient(to top, var(--color-line), var(--face));
+  transition: height .6s ease;
+}
+.bar-3d::before, .bar-3d::after { content: ""; position: absolute; }
+.bar-3d::before {
+  left: 0; right: 0; top: -7px; height: 7px;
+  background: var(--color-muted);
+  transform-origin: bottom; transform: skewX(-45deg);
+}
+.bar-3d::after {
+  left: 100%; top: 0; bottom: 0; width: 7px;
+  background: var(--color-line);
+  transform-origin: left; transform: skewY(-45deg);
+}
+.bar-high { --face: var(--color-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
