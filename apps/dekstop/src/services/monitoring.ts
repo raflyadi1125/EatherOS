@@ -1,5 +1,5 @@
 import type { Snapshot } from '../types/metrics'
-import { SAMPLING_MS } from '../utils/config'
+import { SAMPLING_MS } from '../constants/config'
 
 // Data tiruan. Nanti diganti dengan event dari backend Tauri.
 const CORE_COUNT = 8

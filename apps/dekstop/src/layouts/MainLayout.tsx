@@ -1,8 +1,14 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+
+import { modules } from '../constants/modules'
+
 import { subscribe } from '../services/monitoring'
+
+import { useAlerts } from '../stores/alerts'
+import { useAutomation } from '../stores/automation'
 import { useMetrics } from '../stores/metrics'
-import { modules } from '../utils/modules'
+import { useMonitoring } from '../stores/monitoring'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-accent ${
@@ -11,8 +17,20 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export function MainLayout() {
   const addSnapshot = useMetrics((state) => state.addSnapshot)
+  const evaluate = useAlerts((state) => state.evaluate)
+  const runRules = useAutomation((state) => state.runRules)
+  const running = useMonitoring((state) => state.running)
+  const intervalMs = useMonitoring((state) => state.intervalMs)
 
-  useEffect(() => subscribe(addSnapshot), [addSnapshot])
+  useEffect(() => {
+    if (!running) return
+
+    return subscribe((snapshot) => {
+      addSnapshot(snapshot)
+      evaluate(snapshot)
+      runRules(snapshot)
+    }, intervalMs)
+  }, [running, intervalMs, addSnapshot, evaluate, runRules])
 
   return (
     <div className="flex h-screen flex-col md:flex-row">
